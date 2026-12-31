@@ -88,6 +88,10 @@ port presents the picture, reads input and paces. `ps2/host` does that
 for a port: `host.platform_init(title)` opens the window and audio and sets
 the hook, and `host.pad_hook` lets the game remap each player's input.
 
+`host.output_scale(scale)` changes `PS_SCALE` while the game runs, for a
+port with a settings menu. Call it from `Boot.vblank`. It returns false, with
+nothing changed, when the graphics card has not the memory.
+
 ```odin
 package main
 
