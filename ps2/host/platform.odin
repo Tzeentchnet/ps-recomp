@@ -422,12 +422,7 @@ vblank_work :: proc() {
 		// a frame since (a rerun) filled it without an upload.
 		if gs.scan_fresh || tex_stale {sdl.UpdateTexture(tex, nil, &gs.screen, gs.DISP_W * 4)}
 		tex_stale = false
-		src := sdl.Rect{0, 0, i32(w), i32(h)}
-		sdl.RenderClear(ren)
-		dst := picture_rect(ren)
-		sdl.RenderCopy(ren, tex, &src, &dst)
-		if core.touch_ui {touch_draw()}
-		sdl.RenderPresent(ren)
+		present_sdl()
 	} else if gs.scan_fresh {
 		tex_stale = true
 	}
