@@ -88,6 +88,11 @@ port presents the picture, reads input and paces. `ps2/host` does that
 for a port: `host.platform_init(title)` opens the window and audio and sets
 the hook, and `host.pad_hook` lets the game remap each player's input.
 
+`host.output_scaling(fsr, sharpness)` changes `PS_UPSCALER` and
+`PS_SHARPNESS` while the game runs, for a port with a settings menu. Call it
+from `Boot.vblank`. `gs.output` has the size of the last picture shown, the
+size it was shown at, and whether FSR 1 scaled it.
+
 ```odin
 package main
 
